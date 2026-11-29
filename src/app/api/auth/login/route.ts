@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getAdminDb, getAdminAuth } from "@/lib/firebase-admin"
-import { compare } from "bcryptjs"
+import { FirebaseError } from "firebase-admin/app"
 
 export async function POST(req: NextRequest) {
   try {
@@ -10,38 +10,50 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Email and password are required" }, { status: 400 })
     }
 
-    const db = getAdminDb()
+    // With native Firebase Email/Password auth, the client handles sign-in directly
+    // This endpoint is now used to create a custom token for server-side verification
+    // or to ensure the user document exists in Firestore
+    
     const auth = getAdminAuth()
+    const db = getAdminDb()
 
-    const usersSnapshot = await db
-      .collection("users")
-      .where("email", "==", email)
-      .limit(1)
-      .get()
-
-    if (usersSnapshot.empty) {
-      return NextResponse.json({ error: "Invalid email or password" }, { status: 401 })
+    // Get user by email from Firebase Auth
+    let userRecord
+    try {
+      userRecord = await auth.getUserByEmail(email)
+    } catch (error) {
+      const firebaseError = error as FirebaseError
+      if (firebaseError.code === "auth/user-not-found") {
+        return NextResponse.json({ error: "Invalid email or password" }, { status: 401 })
+      }
+      throw error
     }
 
-    const userDoc = usersSnapshot.docs[0]
-    const userData = userDoc.data()
-
-    if (!userData.passwordHash) {
-      return NextResponse.json({ error: "Account has no password set. Please contact support." }, { status: 401 })
+    // Verify user exists in Firestore, create if not
+    const userDoc = await db.collection("users").doc(userRecord.uid).get()
+    
+    if (!userDoc.exists) {
+      // Create user document in Firestore
+      await db.collection("users").doc(userRecord.uid).set({
+        email: userRecord.email,
+        role: "USER",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      })
     }
 
-    const passwordMatch = await compare(password, userData.passwordHash)
-    if (!passwordMatch) {
-      return NextResponse.json({ error: "Invalid email or password" }, { status: 401 })
-    }
-
-    const uid = userDoc.id
-    const customToken = await auth.createCustomToken(uid, {
-      email: userData.email,
-      role: userData.role,
+    // Create custom token for server-side API access
+    const customToken = await auth.createCustomToken(userRecord.uid, {
+      email: userRecord.email,
+      role: userDoc.exists ? userDoc.data()?.role || "USER" : "USER",
     })
 
-    return NextResponse.json({ customToken, uid, email: userData.email, role: userData.role })
+    return NextResponse.json({ 
+      customToken, 
+      uid: userRecord.uid, 
+      email: userRecord.email, 
+      role: userDoc.exists ? userDoc.data()?.role || "USER" : "USER" 
+    })
   } catch (error) {
     console.error("Login error:", error)
     return NextResponse.json({ error: "Internal server error" }, { status: 500 })
