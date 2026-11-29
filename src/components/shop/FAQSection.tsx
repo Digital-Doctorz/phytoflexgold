@@ -20,7 +20,11 @@ export function FAQSection() {
           {faqs.map((faq, i) => (
             <div
               key={i}
-              className="glass-card rounded-xl overflow-hidden"
+              className={`rounded-xl overflow-hidden transition-all duration-300 border backdrop-blur-md ${
+                openIndex === i
+                  ? "bg-surface-container-high/80 border-primary-container/30 shadow-lg shadow-black/20"
+                  : "bg-surface-container-low/70 border-outline-variant/15 hover:border-outline-variant/30"
+              }`}
               role="listitem"
             >
               <h3>

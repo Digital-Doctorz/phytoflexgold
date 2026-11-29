@@ -2,14 +2,14 @@ import type { Metadata } from "next"
 import { SITE_URL, buildFAQSchema, buildBreadcrumbSchema } from "@/lib/seo"
 
 export const metadata: Metadata = {
-  title: "Shipping Policy | PhytoFlex Gold",
+  title: "Shipping Policy - PhytoFlex Gold Delivery Options & Free Shipping",
   description:
-    "Learn about PhytoFlex Gold shipping options, delivery times, and return policy. Free shipping on orders above Rs. 2,000 across India.",
+    "Learn about PhytoFlex Gold shipping options, delivery times, and return policy. Free shipping on orders above ₹2,000 across India.",
   alternates: {
     canonical: `${SITE_URL}/shipping`,
   },
   openGraph: {
-    title: "Shipping Policy | PhytoFlex Gold",
+    title: "Shipping Policy - PhytoFlex Gold Delivery Options & Free Shipping",
     description:
       "Shipping options, delivery times, and return policy for PhytoFlex Gold.",
     url: `${SITE_URL}/shipping`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shipping Policy | PhytoFlex Gold",
+    title: "Shipping Policy - PhytoFlex Gold Delivery Options & Free Shipping",
     description: "Shipping options, delivery times, and return policy for PhytoFlex Gold.",
     images: [`${SITE_URL}/opengraph-image`],
   },

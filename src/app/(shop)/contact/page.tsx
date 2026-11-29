@@ -1,16 +1,39 @@
 import type { Metadata } from "next"
-import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo"
+import { SITE_URL, buildBreadcrumbSchema, buildFAQSchema } from "@/lib/seo"
 import { ContactForm } from "@/components/shop/ContactForm"
 
+const contactFaqs = [
+  {
+    question: "How can I contact PhytoFlex Gold customer support?",
+    answer: "You can reach us by phone at +91 9555 9555 95 (Mon–Sat, 9am–6pm IST), email at support@phytoflexgold.com, or use the contact form on this page. We respond within 24 hours.",
+  },
+  {
+    question: "Where is PhytoFlex Gold manufactured?",
+    answer: "PhytoFlex Gold is manufactured by Liquid Health in our GMP-certified, ISO 9001 compliant facility in India. Every batch undergoes 98.2% HPLC purity verification.",
+  },
+  {
+    question: "Do you ship internationally?",
+    answer: "Currently we ship only within India. We are working on expanding to international markets. Contact us for specific inquiries about international shipping.",
+  },
+  {
+    question: "What is your return policy?",
+    answer: "We offer a 30-day satisfaction guarantee. Unopened products can be returned for a full refund within 30 days of delivery. Opened products may be eligible for a partial refund on a case-by-case basis. See our full Return & Refund Policy.",
+  },
+  {
+    question: "Is PhytoFlex Gold safe to use with medications?",
+    answer: "Our formula is 100% botanical with zero synthetic fillers. However, we always recommend consulting with your healthcare provider before starting any new supplement, especially if taking blood thinners or other medications.",
+  },
+]
+
 export const metadata: Metadata = {
-  title: "Contact Us | PhytoFlex Gold",
+  title: "Contact PhytoFlex Gold - Support, Orders & Product Questions",
   description:
     "Get in touch with PhytoFlex Gold support. Contact Liquid Health for product inquiries, order support, or questions about our joint health supplement.",
   alternates: {
     canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
-    title: "Contact Us | PhytoFlex Gold",
+    title: "Contact PhytoFlex Gold - Support, Orders & Product Questions",
     description:
       "Contact PhytoFlex Gold support for product inquiries and order support.",
     url: `${SITE_URL}/contact`,
@@ -26,7 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Us | PhytoFlex Gold",
+    title: "Contact PhytoFlex Gold - Support, Orders & Product Questions",
     description: "Contact PhytoFlex Gold support for product inquiries and order support.",
     images: [`${SITE_URL}/opengraph-image`],
   },
@@ -37,12 +60,17 @@ export default function ContactPage() {
     { name: "Home", url: SITE_URL },
     { name: "Contact", url: `${SITE_URL}/contact` },
   ])
+  const faqSchema = buildFAQSchema(contactFaqs)
 
   return (
     <main className="bg-background min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <section className="max-w-3xl mx-auto px-margin-mobile md:px-gutter-md py-16 sm:py-20">
         <h1 className="text-2xl sm:text-headline-lg font-bold text-on-surface mb-4">

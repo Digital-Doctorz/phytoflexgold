@@ -1,0 +1,28 @@
+# robots.txt — AI Crawler Access for Citation
+# Allow major AI search engines to crawl for AI Overviews / AI Mode citation
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+# Allow Perplexity AI search
+User-agent: PerplexityBot
+Allow: /
+
+# Allow OpenAI ChatGPT search
+User-agent: GPTBot
+Allow: /
+
+# Allow Anthropic Claude search
+User-agent: ClaudeBot
+Allow: /
+
+# Allow Bingbot (Microsoft Copilot)
+User-agent: Bingbot
+Allow: /
+
+# Block Common Crawl training bot (preserves training rights while allowing citation)
+User-agent: CCBot
+Disallow: /
+
+# Sitemap
+Sitemap: https://www.phytoflexgold.com/sitemap.xml

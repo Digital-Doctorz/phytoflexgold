@@ -97,7 +97,7 @@ function BenefitCard({
 
   return (
     <article
-      className="group relative p-5 sm:p-6"
+      className="group relative p-5 sm:p-6 rounded-2xl bg-surface-container-low/70 border border-outline-variant/15 hover:border-outline-variant/35 hover:bg-surface-container/80 transition-all backdrop-blur-sm shadow-sm"
       itemScope
       itemType="https://schema.org/MedicalTherapy"
     >

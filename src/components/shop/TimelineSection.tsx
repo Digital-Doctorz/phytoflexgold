@@ -63,16 +63,21 @@ export function TimelineSection() {
               >
                 {phase.week}
               </div>
-              <div className="flex-1 min-w-0 pl-5 md:pl-12 md:w-1/2">
-                <h3 className={`font-bold text-lg sm:text-2xl ${phase.color} mb-2 md:hidden`}>
-                  {phase.label}
-                </h3>
-                <p className="text-lg sm:text-headline-md font-bold">{phase.title}</p>
-                {phase.side === "right" && (
-                  <p className="hidden md:block text-on-surface-variant mt-2">{phase.desc}</p>
-                )}
-                <p className="text-body-sm sm:text-body-md text-on-surface-variant mt-2 md:hidden">{phase.desc}</p>
-                <p className="text-secondary text-body-sm mt-3">{phase.action}</p>
+              <div className="flex-1 min-w-0 pl-4 sm:pl-6 md:pl-12 md:w-1/2">
+                <div className="bg-surface-container-low/70 border border-outline-variant/15 hover:border-primary-container/30 transition-colors rounded-xl p-4 sm:p-5 shadow-md backdrop-blur-sm">
+                  <h3 className={`font-bold text-base sm:text-xl ${phase.color} mb-1.5 md:hidden`}>
+                    {phase.label}
+                  </h3>
+                  <p className="text-base sm:text-headline-md font-bold text-white leading-snug">{phase.title}</p>
+                  {phase.side === "right" && (
+                    <p className="hidden md:block text-on-surface-variant text-sm sm:text-base mt-2 leading-relaxed">{phase.desc}</p>
+                  )}
+                  <p className="text-body-sm sm:text-body-md text-on-surface-variant mt-2 md:hidden leading-relaxed">{phase.desc}</p>
+                  <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
+                    <p className="text-secondary text-xs sm:text-body-sm font-semibold">{phase.action}</p>
+                  </div>
+                </div>
               </div>
             </div>
           ))}

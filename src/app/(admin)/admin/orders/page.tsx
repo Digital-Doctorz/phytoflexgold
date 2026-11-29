@@ -25,7 +25,10 @@ export default function AdminOrdersPage() {
         if (statusFilter) params.set("status", statusFilter)
         const res = await authFetch(`/api/orders?${params}`)
         const data = await res.json()
-        if (!cancelled) setOrders(Array.isArray(data) ? data : [])
+        if (!cancelled) {
+          setOrders(Array.isArray(data) ? data : [])
+          window.dispatchEvent(new Event("orders:changed"))
+        }
       } catch (err) {
         console.error(err)
       } finally {
@@ -74,6 +77,7 @@ export default function AdminOrdersPage() {
       const res = await authFetch(`/api/orders?${params}`)
       const data = await res.json()
       setOrders(Array.isArray(data) ? data : [])
+      window.dispatchEvent(new Event("orders:changed"))
     } catch (err) {
       console.error(err)
     }

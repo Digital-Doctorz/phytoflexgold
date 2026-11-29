@@ -125,7 +125,7 @@ export default function AdminProductsPage() {
       try {
         const res = await authFetch("/api/products")
         const data = await res.json()
-        if (!cancelled) setProducts(data)
+        if (!cancelled) setProducts(Array.isArray(data) ? data : [])
       } catch (err) {
         console.error(err)
       } finally {

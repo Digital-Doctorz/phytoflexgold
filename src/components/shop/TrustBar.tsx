@@ -18,12 +18,12 @@ export function TrustBar() {
   ]
 
   return (
-    <section className="bg-surface-container-lowest py-8 sm:py-10 border-y border-outline-variant/10 overflow-hidden" aria-label="Certifications and trust badges">
-      <div className="flex whitespace-nowrap animate-scroll" role="list">
-        {[...badges, ...badges].map((badge, i) => (
-          <div key={i} className="flex items-center gap-2 sm:gap-3 px-6 sm:px-12 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all [&_svg]:w-6 [&_svg]:h-6 sm:[&_svg]:w-8 sm:[&_svg]:h-8" role="listitem">
+    <section className="bg-surface-container-lowest/90 py-6 sm:py-8 border-y border-outline-variant/15 overflow-hidden backdrop-blur-sm" aria-label="Certifications and trust badges">
+      <div className="flex whitespace-nowrap animate-scroll items-center" role="list">
+        {[...badges, ...badges, ...badges].map((badge, i) => (
+          <div key={i} className="flex items-center gap-2 sm:gap-2.5 px-4 sm:px-8 text-on-surface-variant hover:text-secondary transition-all [&_svg]:w-5 [&_svg]:h-5 sm:[&_svg]:w-6 sm:[&_svg]:h-6 [&_svg]:text-secondary shrink-0" role="listitem">
             {iconMap[badge.icon]}
-            <span className="font-bold text-sm sm:text-base">{badge.label}</span>
+            <span className="font-extrabold text-xs sm:text-sm tracking-wider uppercase">{badge.label}</span>
           </div>
         ))}
       </div>

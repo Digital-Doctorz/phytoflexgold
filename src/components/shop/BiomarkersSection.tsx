@@ -47,18 +47,18 @@ export function BiomarkersSection() {
             PhytoFlex Gold is designed to down-regulate pro-inflammatory markers while up-regulating regenerative enzymes. Each biomarker is targeted by specific botanical extracts in our clinical-grade formula.
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6" role="list">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5" role="list">
           {biomarkers.map((bio) => (
             <article
               key={bio.label}
-              className="group bg-surface p-5 sm:p-6 rounded-xl border border-outline-variant/10 hover:border-outline-variant/40 hover:bg-surface-container transition-colors"
+              className="group bg-surface/80 p-3.5 sm:p-5 rounded-xl border border-outline-variant/15 hover:border-primary-container/40 hover:bg-surface-container transition-all shadow-sm"
               role="listitem"
             >
-              <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform ${iconColorMap[bio.color]}`} aria-hidden="true">
-                <bio.icon className="w-5 h-5" />
+              <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-110 transition-transform ${iconColorMap[bio.color]}`} aria-hidden="true">
+                <bio.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h4 className="font-bold text-lg mb-2">{bio.label}</h4>
-              <p className="text-sm text-on-surface-variant">{bio.desc}</p>
+              <h4 className="font-extrabold text-base sm:text-lg mb-1 text-white">{bio.label}</h4>
+              <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">{bio.desc}</p>
             </article>
           ))}
         </div>

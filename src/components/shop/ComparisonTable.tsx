@@ -21,35 +21,42 @@ export function ComparisonTable() {
       <p className="text-body-md sm:text-body-lg text-on-surface-variant text-center mb-8 sm:mb-12 max-w-2xl mx-auto">
         See how PhytoFlex Gold compares to generic joint supplements across every critical metric.
       </p>
-      <p className="sm:hidden text-body-sm text-on-surface-variant/70 mb-3 text-center" aria-hidden="true">
-        Swipe horizontally to compare →
-      </p>
-      <div className="overflow-x-auto no-scrollbar">
-        <table className="w-full text-left border-collapse min-w-[560px]" role="table">
-          <caption className="sr-only">
-            Comparison between PhytoFlex Gold and generic joint supplements
-          </caption>
-          <thead>
-            <tr className="border-b border-outline-variant/30">
-              <th scope="col" className="py-4 sm:py-6 pr-4 text-lg sm:text-headline-md font-bold">Feature</th>
-              <th scope="col" className="py-4 sm:py-6 pr-4 text-lg sm:text-headline-md font-bold text-primary">PhytoFlex Gold</th>
-              <th scope="col" className="py-4 sm:py-6 text-lg sm:text-headline-md font-bold text-on-surface-variant">Generic Supplement</th>
-            </tr>
-          </thead>
-          <tbody className="text-body-sm sm:text-body-md">
-            {rows.map((row) => (
-              <tr key={row.feature} className="border-b border-outline-variant/10 hover:bg-surface-container/40 transition-colors">
-                <th scope="row" className="py-4 sm:py-6 pr-4 font-bold align-top">{row.feature}</th>
-                <td className="py-4 sm:py-6 pr-4 align-top">
-                  <span className="flex items-start gap-2">
-                    <span className="text-green-500" aria-hidden="true">&#10003;</span> {row.us}
-                  </span>
-                </td>
-                <td className="py-4 sm:py-6 text-on-surface-variant align-top">{row.them}</td>
+      <div className="flex sm:hidden justify-center mb-3">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary bg-secondary/10 px-3 py-1 rounded-full border border-secondary/20">
+          Swipe horizontally to compare →
+        </span>
+      </div>
+      <div className="bg-surface-container-low/60 rounded-2xl border border-outline-variant/20 p-2 sm:p-6 shadow-xl backdrop-blur-sm overflow-hidden">
+        <div className="overflow-x-auto no-scrollbar">
+          <table className="w-full text-left border-collapse min-w-[520px]" role="table">
+            <caption className="sr-only">
+              Comparison between PhytoFlex Gold and generic joint supplements
+            </caption>
+            <thead>
+              <tr className="border-b border-outline-variant/30">
+                <th scope="col" className="py-3.5 sm:py-5 px-3 sm:px-4 text-base sm:text-headline-md font-extrabold text-white">Feature</th>
+                <th scope="col" className="py-3.5 sm:py-5 px-3 sm:px-4 text-base sm:text-headline-md font-extrabold text-primary-container bg-primary-container/10 rounded-t-xl">
+                  PhytoFlex Gold
+                </th>
+                <th scope="col" className="py-3.5 sm:py-5 px-3 sm:px-4 text-base sm:text-headline-md font-bold text-on-surface-variant">Generic Supplement</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="text-body-sm sm:text-body-md">
+              {rows.map((row, idx) => (
+                <tr key={row.feature} className={`border-b border-outline-variant/10 hover:bg-surface-container/50 transition-colors ${idx % 2 === 0 ? "bg-surface/30" : ""}`}>
+                  <th scope="row" className="py-3.5 sm:py-4 px-3 sm:px-4 font-bold align-middle text-on-surface text-xs sm:text-sm">{row.feature}</th>
+                  <td className="py-3.5 sm:py-4 px-3 sm:px-4 align-middle bg-primary-container/5 font-semibold text-xs sm:text-sm text-white">
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[10px] font-black shrink-0" aria-hidden="true">&#10003;</span>
+                      {row.us}
+                    </span>
+                  </td>
+                  <td className="py-3.5 sm:py-4 px-3 sm:px-4 text-on-surface-variant/80 align-middle text-xs sm:text-sm">{row.them}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   )

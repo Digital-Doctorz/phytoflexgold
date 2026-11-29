@@ -96,29 +96,38 @@ export async function PATCH(
 
     await orderRef.update(update)
 
-    let email: { ok?: boolean; skipped?: boolean; error?: string; subject?: string; type?: string; to?: string } | null = null
+    let email: { ok?: boolean; skipped?: boolean; error?: string; subject?: string; type?: string; to?: string; queued?: boolean } | null = null
 
     if (requestedStatus && body?.notifyEmail !== false) {
       const mail = statusEmailFor(order, requestedStatus)
       const subject = mail.subject
-      email = { subject, type: requestedStatus.toLowerCase() }
-      const result = await sendEmail({
-        to: order.email || "",
-        subject,
-        html: mail.html,
-      })
-      email = { ...email, ...result, to: order.email || "" }
+      email = { subject, type: requestedStatus.toLowerCase(), to: order.email || "", queued: true, ok: true }
 
-      const history = Array.isArray(order.emails) ? order.emails : []
-      history.push({
-        to: order.email || "",
-        type: requestedStatus.toLowerCase(),
-        subject,
-        sentAt: new Date(),
-        ok: result.ok,
-        ...(result.error ? { error: result.error } : {}),
-      })
-      await orderRef.update({ emails: history, updatedAt: new Date() })
+      // Send the notification email in the background so the status update
+      // returns immediately and the admin UI stays responsive. Email history is
+      // appended to the order once the send completes.
+      void (async () => {
+        try {
+          const result = await sendEmail({
+            to: order.email || "",
+            subject,
+            html: mail.html,
+          })
+          const history = Array.isArray(order.emails) ? [...order.emails] : []
+          history.push({
+            to: order.email || "",
+            type: requestedStatus.toLowerCase(),
+            subject,
+            sentAt: new Date(),
+            ok: result.ok,
+            ...(result.error ? { error: result.error } : {}),
+            ...(result.skipped ? { skipped: true } : {}),
+          })
+          await orderRef.update({ emails: history, updatedAt: new Date() })
+        } catch (err) {
+          console.error("Background email send failed:", err)
+        }
+      })()
     }
 
     return NextResponse.json({ success: true, email })

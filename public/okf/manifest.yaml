@@ -1,0 +1,258 @@
+# OKF Manifest for PhytoFlex Gold
+# Open Knowledge Format v0.1 - Google-backed agent-readable site metadata
+# See: https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing
+
+site:
+  name: "PhytoFlex Gold"
+  description: "Clinical-strength liquid botanical supplement with 12 high-altitude extracts, 94% bio-availability, 98.2% HPLC purity"
+  url: "https://www.phytoflexgold.com"
+  language: "en-US"
+  currency: "INR"
+  country: "IN"
+
+organization:
+  name: "Liquid Health"
+  legal_name: "Liquid Health"
+  url: "https://www.phytoflexgold.com"
+  logo: "https://www.phytoflexgold.com/opengraph-image"
+  description: "Makers of PhytoFlex Gold, a clinical-strength botanical supplement engineered with 12 high-altitude botanical extracts for joint, nerve, and muscle vitality."
+  email: "support@phytoflexgold.com"
+  phone: "+91-9555955595"
+  address:
+    street: "8/2A, Hazra Road"
+    city: "Kolkata"
+    region: "West Bengal"
+    postal_code: "700021"
+    country: "IN"
+  same_as:
+    - "https://www.facebook.com/phytoflexgold"
+    - "https://www.instagram.com/phytoflexgold"
+    - "https://twitter.com/phytoflexgold"
+    - "https://www.youtube.com/@phytoflexgold"
+    - "https://www.linkedin.com/company/phytoflexgold"
+  contact_point:
+    telephone: "+91-9555955595"
+    contact_type: "customer service"
+    email: "support@phytoflexgold.com"
+    available_language: ["English", "Hindi", "Bengali"]
+    area_served: "IN"
+
+product:
+  name: "PhytoFlex Gold"
+  sku: "PFG-500ML"
+  category: "Joint Health Supplements"
+  brand: "Liquid Health"
+  manufacturer: "Liquid Health"
+  description: "Clinical-strength botanical supplement engineered with 12 high-altitude botanical extracts. 94% bio-available liquid formula that modulates molecular inflammation and restores joint, nerve, and muscle vitality at a cellular level."
+  image: "https://www.phytoflexgold.com/product-phytoflex-gold.png"
+  volume: "500ml"
+  purity: "98.2% HPLC"
+  bioavailability: "94%"
+  botanical_count: 12
+  extraction_method: "Supercritical CO2"
+  certifications: ["GMP", "ISO 9001", "FDA Registered", "AYUSH Approved", "FSSAI Licensed"]
+  dosage: "25ml twice daily (after lunch and dinner)"
+  servings_per_bottle: 20
+  shelf_life_months: 24
+  storage: "Cool, dry place; refrigerate after opening"
+
+  ingredients:
+    - name: "Boswellia Serrata"
+      function: "5-LOX pathway inhibition via high-potency AKBA acids"
+      biomarker_targets: ["5-LOX", "MMP", "TNF-α"]
+    - name: "Nirgundi (Vitex negundo)"
+      function: "Bio-active analgesic with muscle relaxant properties"
+      biomarker_targets: ["Pain signaling", "Muscle tension"]
+    - name: "Rosehip (Rosa canina)"
+      function: "GOPO bio-actives for cartilage membrane support"
+      biomarker_targets: ["Cartilage preservation", "MMP inhibition"]
+    - name: "Malkangni (Celastrus paniculatus)"
+      function: "Neuro-signaling enhancement and cognitive clarity"
+      biomarker_targets: ["Neural function", "Cognitive clarity"]
+    - name: "Hadjod (Cissus quadrangularis)"
+      function: "Bone-setting herb for calcium absorption"
+      biomarker_targets: ["Bone density", "Connective tissue healing"]
+    - name: "Fenugreek (Trigonella foenum-graecum)"
+      function: "Metabolic catalyst enhancing bioavailability"
+      biomarker_targets: ["Bioavailability enhancement", "Metabolic support"]
+    - name: "Ashwagandha (Withania somnifera)"
+      function: "Adaptogenic cortisol management"
+      biomarker_targets: ["Cortisol", "CRP", "Systemic stress"]
+    - name: "Young Bamboo"
+      function: "High-silica source for collagen synthesis and bone density"
+      biomarker_targets: ["Collagen synthesis", "Bone density"]
+    - name: "Rasna (Pluchea lanceolata)"
+      function: "Ayurvedic relief for neuralgic discomfort"
+      biomarker_targets: ["Neuralgic discomfort", "Nervous system"]
+    - name: "Curcumin (from Turmeric)"
+      function: "NF-κB pathway modulation and COX-2 inhibition"
+      biomarker_targets: ["NF-κB", "COX-2", "Antioxidant"]
+    - name: "Ginger (Zingiber officinale)"
+      function: "PGE2 synthesis blocking and circulation support"
+      biomarker_targets: ["PGE2", "Circulation"]
+    - name: "Shatavari (Asparagus racemosus)"
+      function: "Anti-inflammatory and tissue regeneration support"
+      biomarker_targets: ["Inflammation", "Tissue regeneration"]
+
+  biomarkers_targeted:
+    - name: "NF-κB"
+      description: "Master switch for inflammatory response"
+    - name: "COX-2"
+      description: "Targeted enzyme modulation for chronic relief"
+    - name: "IL-6"
+      description: "Reducing systemic inflammation signals"
+    - name: "TNF-α"
+      description: "Controlling necrosis factor pathways"
+    - name: "MMPs"
+      description: "Preserving cartilage and connective tissue"
+    - name: "CRP"
+      description: "Lowering overall biological stress levels"
+    - name: "SIRT-1"
+      description: "Activating longevity and repair genes"
+    - name: "ESR"
+      description: "Normalizing sedimentation rates"
+    - name: "PGE2"
+      description: "Suppressing pain-inducing prostaglandins"
+    - name: "5-LOX"
+      description: "Targeting alternative inflammatory paths"
+
+  clinical_protocol:
+    name: "12-Week Joint Health Protocol"
+    phases:
+      - name: "Phase 1: Molecular Desensitization"
+        weeks: "1-2"
+        description: "Initial reduction in systemic inflammatory markers; molecular changes begin within 48 hours"
+        action: "Take 25ml twice daily after lunch and dinner"
+      - name: "Phase 2: Active Restoration"
+        weeks: "4-6"
+        description: "Noticeable improvement in morning stiffness and daily mobility"
+        action: "Continue consistent daily dosage"
+      - name: "Phase 3: Optimization"
+        weeks: "12+"
+        description: "Full physiological stabilization and peak vitality"
+        action: "Maintain protocol for long-term results"
+
+  pricing:
+    - tier: "10 Days Supply"
+      quantity: 1
+      price: 810
+      currency: "INR"
+      billing: "monthly"
+      description: "Discovery phase - 1 × 500ml bottle"
+    - tier: "1 Month Supply"
+      quantity: 3
+      price: 2100
+      currency: "INR"
+      billing: "monthly"
+      description: "Saturation phase - 3 × 500ml bottles (Most Popular)"
+      features: ["Free shipping", "Priority support", "Biomarker tracking guide"]
+    - tier: "3 Month Supply"
+      quantity: 9
+      price: 5900
+      currency: "INR"
+      billing: "quarterly"
+      description: "Transformation phase - 9 × 500ml bottles (Best Value ~35% Off)"
+      features: ["Free global shipping", "VIP coaching", "Custom protocol", "Quarterly biomarker review"]
+
+  subscription_terms:
+    billing_cycles: ["monthly", "quarterly", "annual"]
+    cancellation: "Anytime, no penalties"
+    pause_allowed: true
+    pause_max_months: 3
+    refund_policy: "30-day money-back guarantee on first order"
+    auto_renew: true
+
+pages:
+  - path: "/"
+    title: "PhytoFlex Gold | Clinical-Grade Joint & Mobility Supplement"
+    type: "homepage"
+    schema: ["Organization", "LocalBusiness", "Product", "FAQPage", "HowTo", "BreadcrumbList", "Speakable"]
+  - path: "/blog"
+    title: "Joint Health Articles & Supplement Science Blog | PhytoFlex Gold"
+    type: "blog_index"
+    schema: ["Blog", "BreadcrumbList"]
+  - path: "/blog/turmeric-curcumin-joint-health"
+    title: "Turmeric & Curcumin: What the Science Says About Joint Health"
+    type: "blog_post"
+    schema: ["BlogPosting", "BreadcrumbList"]
+  - path: "/blog/boswellia-serrata-inflammation"
+    title: "Boswellia Serrata: India's Ancient Anti-Inflammatory Secret"
+    type: "blog_post"
+    schema: ["BlogPosting", "BreadcrumbList"]
+  - path: "/blog/liquid-supplements-absorption"
+    title: "Liquid vs Capsule Supplements: Why Absorption Matters"
+    type: "blog_post"
+    schema: ["BlogPosting", "BreadcrumbList"]
+  - path: "/blog/joint-health-exercise-recovery"
+    title: "Joint Health & Exercise Recovery: A Complete Guide"
+    type: "blog_post"
+    schema: ["BlogPosting", "BreadcrumbList"]
+  - path: "/vs/glucosamine"
+    title: "PhytoFlex Gold vs Glucosamine: Which Joint Supplement Works Better?"
+    type: "comparison"
+    schema: ["FAQPage", "BreadcrumbList", "ItemList"]
+  - path: "/vs/turmeric-curcumin"
+    title: "PhytoFlex Gold vs Turmeric/Curcumin: Detailed Comparison"
+    type: "comparison"
+    schema: ["FAQPage", "BreadcrumbList", "ItemList"]
+  - path: "/alternatives/best-joint-supplements"
+    title: "Best Joint Supplements 2026: Top 5 Natural Formulas for Joint Pain Relief"
+    type: "alternative_listicle"
+    schema: ["FAQPage", "BreadcrumbList", "ItemList"]
+  - path: "/alternatives/glucosamine-alternatives"
+    title: "Glucosamine Alternatives That Actually Work"
+    type: "alternative"
+    schema: ["FAQPage", "BreadcrumbList"]
+  - path: "/shipping"
+    title: "Shipping Policy | PhytoFlex Gold"
+    type: "policy"
+    schema: ["FAQPage", "BreadcrumbList"]
+  - path: "/returns"
+    title: "Return & Refund Policy | PhytoFlex Gold"
+    type: "policy"
+    schema: ["FAQPage", "BreadcrumbList"]
+  - path: "/contact"
+    title: "Contact Us | PhytoFlex Gold"
+    type: "contact"
+    schema: ["ContactPage", "BreadcrumbList"]
+  - path: "/disclaimer"
+    title: "Medical Disclaimer | PhytoFlex Gold"
+    type: "disclaimer"
+    schema: ["BreadcrumbList"]
+  - path: "/privacy"
+    title: "Privacy Policy | PhytoFlex Gold"
+    type: "policy"
+    schema: ["BreadcrumbList"]
+  - path: "/terms"
+    title: "Terms of Service | PhytoFlex Gold"
+    type: "policy"
+    schema: ["BreadcrumbList"]
+  - path: "/authors"
+    title: "Expert Authors — PhytoFlex Gold Blog"
+    type: "author_index"
+    schema: ["BreadcrumbList"]
+  - path: "/authors/dr-rajesh-sharma"
+    title: "Dr. Rajesh Sharma — PhytoFlex Gold Expert Author"
+    type: "author_profile"
+    schema: ["Person", "BreadcrumbList"]
+  - path: "/authors/dr-priya-nambiar"
+    title: "Dr. Priya Nambiar — PhytoFlex Gold Expert Author"
+    type: "author_profile"
+    schema: ["Person", "BreadcrumbList"]
+  - path: "/authors/dr-arjun-mehta"
+    title: "Dr. Arjun Mehta — PhytoFlex Gold Expert Author"
+    type: "author_profile"
+    schema: ["Person", "BreadcrumbList"]
+
+machine_readable_files:
+  - path: "/llms.txt"
+    description: "AI context file for answer engines"
+  - path: "/llms-full.txt"
+    description: "Full product & clinical reference for AI assistants"
+  - path: "/pricing.md"
+    description: "Machine-readable pricing data for AI agents"
+  - path: "/okf/manifest.yaml"
+    description: "This OKF manifest file"
+
+last_updated: "2026-11-29"
+version: "1.0"

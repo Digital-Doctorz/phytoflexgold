@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useCallback } from "react"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -54,80 +54,80 @@ export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null)
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    let cancelled = false
+  const load = useCallback(async () => {
+    try {
+      const [ordersRes, productsRes, customersRes] = await Promise.all([
+        authFetch("/api/orders"),
+        authFetch("/api/products"),
+        authFetch("/api/customers"),
+      ])
+      const [ordersData, productsData, customersData] = await Promise.all([
+        ordersRes.json(),
+        productsRes.json(),
+        customersRes.json(),
+      ])
+      const orders: RecentOrder[] = Array.isArray(ordersData) ? ordersData : []
+      const products: unknown[] = Array.isArray(productsData) ? productsData : []
+      const customers: unknown[] = Array.isArray(customersData) ? customersData : []
 
-    async function load() {
-      try {
-        const [ordersRes, productsRes, customersRes] = await Promise.all([
-          authFetch("/api/orders"),
-          authFetch("/api/products"),
-          authFetch("/api/customers"),
-        ])
-        const [ordersData, productsData, customersData] = await Promise.all([
-          ordersRes.json(),
-          productsRes.json(),
-          customersRes.json(),
-        ])
-        const orders: RecentOrder[] = Array.isArray(ordersData) ? ordersData : []
-        const products: unknown[] = Array.isArray(productsData) ? productsData : []
-        const customers: unknown[] = Array.isArray(customersData) ? customersData : []
+      const totalSales = orders
+        .filter((o: RecentOrder) => o.status === "PAID" || o.status === "DELIVERED")
+        .reduce((sum: number, o: RecentOrder) => sum + (o.total || 0), 0)
 
-        const totalSales = orders
-          .filter((o: RecentOrder) => o.status === "PAID" || o.status === "DELIVERED")
-          .reduce((sum: number, o: RecentOrder) => sum + (o.total || 0), 0)
+      const salesByDayMap: Record<string, number> = {}
+      orders.forEach((o: RecentOrder) => {
+        if (o.status === "PAID" || o.status === "DELIVERED") {
+          const iso = safeDateString(o.createdAt)
+          if (!iso) return
+          const date = iso.split("T")[0]
+          salesByDayMap[date] = (salesByDayMap[date] || 0) + (o.total || 0)
+        }
+      })
+      const salesByDay = Object.entries(salesByDayMap)
+        .map(([date, sales]) => ({ date, sales }))
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(-30)
 
-        const salesByDayMap: Record<string, number> = {}
-        orders.forEach((o: RecentOrder) => {
-          if (o.status === "PAID" || o.status === "DELIVERED") {
-            const iso = safeDateString(o.createdAt)
-            if (!iso) return
-            const date = iso.split("T")[0]
-            salesByDayMap[date] = (salesByDayMap[date] || 0) + (o.total || 0)
-          }
-        })
-        const salesByDay = Object.entries(salesByDayMap)
-          .map(([date, sales]) => ({ date, sales }))
-          .sort((a, b) => a.date.localeCompare(b.date))
-          .slice(-30)
+      const statusCounts: Record<string, number> = {}
+      orders.forEach((o: RecentOrder) => {
+        statusCounts[o.status] = (statusCounts[o.status] || 0) + 1
+      })
 
-        const statusCounts: Record<string, number> = {}
-        orders.forEach((o: RecentOrder) => {
-          statusCounts[o.status] = (statusCounts[o.status] || 0) + 1
-        })
-
-        if (cancelled) return
-        setData({
-          totalSales,
-          orderCount: orders.length,
-          customerCount: customers.length,
-          productCount: products.length,
-          pendingDispatch: orders.filter((o: RecentOrder) => o.status === "PAID").length,
-          statusCounts,
-          recentOrders: orders.slice(0, 5),
-          dispatchQueue: orders.filter((o: RecentOrder) => o.status === "PAID").slice(0, 5),
-          salesByDay,
-        })
-      } catch (err) {
-        console.error(err)
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
+      setData({
+        totalSales,
+        orderCount: orders.length,
+        customerCount: customers.length,
+        productCount: products.length,
+        pendingDispatch: orders.filter((o: RecentOrder) => o.status === "PAID").length,
+        statusCounts,
+        recentOrders: orders.slice(0, 5),
+        dispatchQueue: orders.filter((o: RecentOrder) => o.status === "PAID").slice(0, 5),
+        salesByDay,
+      })
+    } catch (err) {
+      console.error(err)
+    } finally {
+      setLoading(false)
     }
+  }, [])
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load()
 
     const focusHandler = () => void load()
+    const ordersChangedHandler = () => void load()
     const interval = window.setInterval(() => void load(), 30000)
     window.addEventListener("focus", focusHandler)
     document.addEventListener("visibilitychange", focusHandler)
+    window.addEventListener("orders:changed", ordersChangedHandler)
     return () => {
-      cancelled = true
       window.clearInterval(interval)
       window.removeEventListener("focus", focusHandler)
       document.removeEventListener("visibilitychange", focusHandler)
+      window.removeEventListener("orders:changed", ordersChangedHandler)
     }
-  }, [])
+  }, [load])
 
   if (loading) {
     return (
@@ -152,7 +152,12 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-display-sm font-extrabold">Dashboard</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-display-sm font-extrabold">Dashboard</h1>
+        <Button variant="secondary" size="sm" onClick={() => void load()}>
+          Refresh
+        </Button>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-6">
         {stats.map((stat) => {

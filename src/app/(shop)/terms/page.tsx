@@ -2,14 +2,14 @@ import type { Metadata } from "next"
 import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo"
 
 export const metadata: Metadata = {
-  title: "Terms of Service | PhytoFlex Gold",
+  title: "Terms of Service - PhytoFlex Gold Website & Purchase Terms",
   description:
     "Read the PhytoFlex Gold terms of service. Understand the terms governing your use of our website and purchase of our joint health supplement.",
   alternates: {
     canonical: `${SITE_URL}/terms`,
   },
   openGraph: {
-    title: "Terms of Service | PhytoFlex Gold",
+    title: "Terms of Service - PhytoFlex Gold Website & Purchase Terms",
     description:
       "Terms and conditions governing your use of the PhytoFlex Gold website.",
     url: `${SITE_URL}/terms`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terms of Service | PhytoFlex Gold",
+    title: "Terms of Service - PhytoFlex Gold Website & Purchase Terms",
     description: "Terms and conditions governing your use of the PhytoFlex Gold website.",
     images: [`${SITE_URL}/opengraph-image`],
   },

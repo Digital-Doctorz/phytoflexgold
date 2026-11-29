@@ -2,14 +2,14 @@ import type { Metadata } from "next"
 import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | PhytoFlex Gold",
+  title: "Privacy Policy - PhytoFlex Gold & Liquid Health Data Protection",
   description:
     "Read the PhytoFlex Gold privacy policy. Learn how Liquid Health collects, uses, and protects your personal information when you purchase our joint supplement.",
   alternates: {
     canonical: `${SITE_URL}/privacy`,
   },
   openGraph: {
-    title: "Privacy Policy | PhytoFlex Gold",
+    title: "Privacy Policy - PhytoFlex Gold & Liquid Health Data Protection",
     description:
       "Learn how Liquid Health protects your personal information.",
     url: `${SITE_URL}/privacy`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privacy Policy | PhytoFlex Gold",
+    title: "Privacy Policy - PhytoFlex Gold & Liquid Health Data Protection",
     description: "Learn how Liquid Health protects your personal information.",
     images: [`${SITE_URL}/opengraph-image`],
   },

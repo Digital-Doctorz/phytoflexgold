@@ -2,17 +2,18 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import { SITE_URL, ORG_ID, buildBreadcrumbSchema, buildArticleSchema } from "@/lib/seo"
 import { posts as allPosts } from "./[slug]/data"
+import { getAuthor } from "@/lib/authors"
 
 export const metadata: Metadata = {
-  title: "Blog | PhytoFlex Gold",
+  title: "Joint Health Blog - Botanical Supplements, Turmeric, Boswellia Science",
   description:
-    "Expert articles on joint health, botanical supplements, turmeric benefits, and natural wellness protocols from PhytoFlex Gold.",
+    "Evidence-based articles on joint health, botanical supplements, turmeric curcumin, boswellia, and natural wellness protocols. Expert insights from PhytoFlex Gold.",
   alternates: {
     canonical: `${SITE_URL}/blog`,
   },
   openGraph: {
-    title: "Blog | PhytoFlex Gold",
-    description: "Expert articles on joint health, botanical supplements, and natural wellness protocols.",
+    title: "Joint Health Blog - Botanical Supplements, Turmeric, Boswellia Science",
+    description: "Evidence-based articles on joint health, botanical supplements, and natural wellness protocols.",
     url: `${SITE_URL}/blog`,
     type: "website",
     images: [
@@ -20,26 +21,31 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "PhytoFlex Gold Blog",
+        alt: "PhytoFlex Gold Blog - Joint Health & Supplement Science",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog | PhytoFlex Gold",
-    description: "Expert articles on joint health, botanical supplements, and natural wellness protocols.",
+    title: "Joint Health Blog - Botanical Supplements, Turmeric, Boswellia Science",
+    description: "Evidence-based articles on joint health, botanical supplements, and natural wellness protocols.",
     images: [`${SITE_URL}/opengraph-image`],
   },
 }
 
-const posts = Object.values(allPosts).map((post) => ({
-  slug: post.slug,
-  title: post.title,
-  excerpt: post.description,
-  date: post.date,
-  readTime: post.readTime,
-  category: post.category,
-}))
+const posts = Object.values(allPosts).map((post) => {
+  const author = post.author ? getAuthor(post.author) : undefined
+  return {
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.description,
+    date: post.date,
+    dateModified: post.dateModified,
+    readTime: post.readTime,
+    category: post.category,
+    author: author?.name,
+  }
+})
 
 export default function BlogIndex() {
   const breadcrumbSchema = buildBreadcrumbSchema([
@@ -56,13 +62,14 @@ export default function BlogIndex() {
     inLanguage: "en-IN",
     publisher: { "@id": ORG_ID },
     blogPost: posts.map((post) => {
-      const postData = allPosts[post.slug]
       return buildArticleSchema({
         title: post.title,
         description: post.excerpt,
         datePublished: post.date,
+        dateModified: post.dateModified,
         slug: post.slug,
         category: post.category,
+        authorName: post.author,
       })
     }),
   }
@@ -114,6 +121,14 @@ export default function BlogIndex() {
                 <p className="text-body-md text-on-surface-variant mb-4">
                   {post.excerpt}
                 </p>
+                {post.author && (
+                  <div className="flex items-center gap-2 text-body-xs text-on-surface-variant mb-3">
+                    <span className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center text-primary font-bold text-xs">
+                      {post.author.split(' ').map(n => n[0]).join('')}
+                    </span>
+                    <span className="font-medium">{post.author}</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <time
                     dateTime={new Date(post.date).toISOString().slice(0, 10)}

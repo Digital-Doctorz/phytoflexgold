@@ -2,14 +2,14 @@ import type { Metadata } from "next"
 import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo"
 
 export const metadata: Metadata = {
-  title: "Medical Disclaimer | PhytoFlex Gold",
+  title: "Medical Disclaimer - PhytoFlex Gold Dietary Supplement",
   description:
     "Read the PhytoFlex Gold medical disclaimer. PhytoFlex Gold is a dietary supplement and is not intended to diagnose, treat, cure, or prevent any disease.",
   alternates: {
     canonical: `${SITE_URL}/disclaimer`,
   },
   openGraph: {
-    title: "Medical Disclaimer | PhytoFlex Gold",
+    title: "Medical Disclaimer - PhytoFlex Gold Dietary Supplement",
     description:
       "Important medical disclaimer for PhytoFlex Gold dietary supplement.",
     url: `${SITE_URL}/disclaimer`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Medical Disclaimer | PhytoFlex Gold",
+    title: "Medical Disclaimer - PhytoFlex Gold Dietary Supplement",
     description: "Important medical disclaimer for PhytoFlex Gold dietary supplement.",
     images: [`${SITE_URL}/opengraph-image`],
   },

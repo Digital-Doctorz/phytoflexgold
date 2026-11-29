@@ -1,15 +1,38 @@
 import type { Metadata } from "next"
-import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo"
+import { SITE_URL, buildBreadcrumbSchema, buildFAQSchema } from "@/lib/seo"
+
+const returnsFaqs = [
+  {
+    question: "What is PhytoFlex Gold's return policy?",
+    answer: "We offer a 30-day satisfaction guarantee. Unopened products can be returned for a full refund within 30 days of delivery. Opened products may be eligible for a partial refund on a case-by-case basis. Damaged or defective items qualify for free replacement or full refund including shipping costs.",
+  },
+  {
+    question: "How do I initiate a return?",
+    answer: "Contact our customer support team with your order number and reason for return via email at support@phytoflexgold.com or phone at +91 9555 9555 95. For damaged items, include clear photos within 48 hours of delivery.",
+  },
+  {
+    question: "How long does a refund take to process?",
+    answer: "Once we receive your return request and confirm eligibility, we process refunds within 5–7 business days. Refunds are issued to the original payment method (via Razorpay) and may take additional days to appear on your statement depending on your bank.",
+  },
+  {
+    question: "Are shipping charges refunded?",
+    answer: "Shipping charges are only refunded when the return is due to an error on our part (damaged, defective, or incorrect items). Standard returns do not include shipping refunds.",
+  },
+  {
+    question: "What items cannot be returned?",
+    answer: "For hygiene and safety reasons, we cannot accept returns on products that have been opened and are more than 30 days past the delivery date, or products that have been tampered with by anyone other than the manufacturer.",
+  },
+]
 
 export const metadata: Metadata = {
-  title: "Return & Refund Policy | PhytoFlex Gold",
+  title: "Return & Refund Policy - PhytoFlex Gold 30-Day Satisfaction Guarantee",
   description:
     "Read the Liquid Health return and refund policy for PhytoFlex Gold. 30-day satisfaction guarantee, easy returns, and fast refunds. Contact us for assistance.",
   alternates: {
     canonical: `${SITE_URL}/returns`,
   },
   openGraph: {
-    title: "Return & Refund Policy | PhytoFlex Gold",
+    title: "Return & Refund Policy - PhytoFlex Gold 30-Day Satisfaction Guarantee",
     description:
       "Liquid Health 30-day return and refund policy for PhytoFlex Gold.",
     url: `${SITE_URL}/returns`,
@@ -25,7 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Return & Refund Policy | PhytoFlex Gold",
+    title: "Return & Refund Policy - PhytoFlex Gold 30-Day Satisfaction Guarantee",
     description: "Liquid Health 30-day return and refund policy for PhytoFlex Gold.",
     images: [`${SITE_URL}/opengraph-image`],
   },
@@ -36,6 +59,7 @@ export default function ReturnsPage() {
     { name: "Home", url: SITE_URL },
     { name: "Return Policy", url: `${SITE_URL}/returns` },
   ])
+  const faqSchema = buildFAQSchema(returnsFaqs)
 
   return (
     <main className="bg-background min-h-screen">
@@ -43,9 +67,13 @@ export default function ReturnsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <article className="max-w-3xl mx-auto px-margin-mobile md:px-gutter-md py-20">
         <h1 className="text-headline-lg font-bold text-on-surface mb-8">
-          Return &amp; Refund Policy
+          Return & Refund Policy
         </h1>
         <p className="text-body-md text-on-surface-variant mb-6">
           <strong>Last updated:</strong> January 1, 2025
@@ -53,7 +81,7 @@ export default function ReturnsPage() {
         <p className="text-body-md text-on-surface-variant mb-8">
           Liquid Health by Trade Me India (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;)
           wants you to be completely satisfied with every bottle of PhytoFlex
-          Gold you purchase. This Return &amp; Refund Policy explains how you can
+          Gold you purchase. This Return & Refund Policy explains how you can
           return a product and receive a refund.
         </p>
 
@@ -153,7 +181,7 @@ export default function ReturnsPage() {
             Contact Us
           </h2>
           <p className="text-body-md text-on-surface-variant">
-            If you have any questions about this Return &amp; Refund Policy,
+            If you have any questions about this Return & Refund Policy,
             please contact us at{" "}
             <a
               href="mailto:support@phytoflexgold.com"

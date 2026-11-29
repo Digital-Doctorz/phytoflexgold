@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getPost, getAllSlugs } from "./data"
+import { getAuthor } from "@/lib/authors"
 import { SITE_URL, buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo"
 
 type Props = {
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {}
 
   return {
-    title: `${post.title} | PhytoFlex Gold Blog`,
+    title: post.title,
     description: post.description,
     alternates: {
       canonical: `${SITE_URL}/blog/${post.slug}`,
@@ -54,6 +55,8 @@ export default async function BlogArticle({ params }: Props) {
   const post = getPost(slug)
   if (!post) notFound()
 
+  const author = post.author ? getAuthor(post.author) : undefined
+
   const paragraphs = post.content
     .split("\n\n")
     .filter((p) => p.trim())
@@ -68,8 +71,10 @@ export default async function BlogArticle({ params }: Props) {
               title: post.title,
               description: post.description,
               datePublished: post.date,
+              dateModified: post.dateModified,
               slug: post.slug,
               category: post.category,
+              authorName: author?.name,
             })
           ),
         }}
@@ -112,7 +117,7 @@ export default async function BlogArticle({ params }: Props) {
         </nav>
 
         <header className="mb-12">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex items-center gap-3 mb-4 flex-wrap">
             <span className="bg-primary-container text-on-primary-container text-label-sm px-3 py-1 rounded-full">
               {post.category}
             </span>
@@ -122,10 +127,34 @@ export default async function BlogArticle({ params }: Props) {
             >
               {post.date}
             </time>
+            {post.dateModified && (
+              <>
+                <span className="text-body-sm text-on-surface-variant">·</span>
+                <time
+                  dateTime={new Date(post.dateModified).toISOString().slice(0, 10)}
+                  className="text-body-sm text-primary font-medium"
+                >
+                  Updated: {post.dateModified}
+                </time>
+              </>
+            )}
             <span className="text-body-sm text-on-surface-variant">
               · {post.readTime}
             </span>
           </div>
+          {author && (
+            <div className="flex items-center gap-3 mb-4 p-3 bg-surface-container-low rounded-lg">
+              <div className="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+                <span className="text-primary font-bold text-sm">
+                  {author.name.split(' ').map(n => n[0]).join('')}
+                </span>
+              </div>
+              <div>
+                <p className="text-label-md font-bold text-on-surface">{author.name}</p>
+                <p className="text-body-xs text-on-surface-variant">{author.title} · {author.credentials}</p>
+              </div>
+            </div>
+          )}
           <h1 className="text-headline-lg font-bold text-on-surface mb-4">
             {post.title}
           </h1>
@@ -254,6 +283,11 @@ export default async function BlogArticle({ params }: Props) {
             className="text-primary font-bold hover:underline"
           >
             ← Back to Blog
+          </Link>
+          <Link
+            href="/#pricing"
+            className="mt-6 inline-flex items-center justify-center whitespace-nowrap rounded-md text-base font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary/50 disabled:pointer-events-none disabled:cursor-not-allowed bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 text-lg">
+            See Pricing Plans
           </Link>
         </footer>
       </article>

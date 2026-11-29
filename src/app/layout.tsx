@@ -10,12 +10,14 @@ const hankenGrotesk = Hanken_Grotesk({
   variable: "--font-hanken-grotesk",
 })
 
+// Google Search Console verification - replace with your actual verification code
+const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || ""
+// GA4 Measurement ID - replace with your actual GA4 ID
+const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || ""
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "PhytoFlex Gold | Clinical-Grade Joint & Mobility Supplement",
-    template: "%s | PhytoFlex Gold",
-  },
+  title: "PhytoFlex Gold | Clinical-Grade Joint & Mobility Supplement",
   description:
     "PhytoFlex Gold is a clinical-strength botanical supplement engineered with 12 high-altitude botanical extracts. 94% bio-available liquid formula that modulates molecular inflammation and restores joint, nerve, and muscle vitality at a cellular level. 98.2% HPLC purity. GMP certified.",
   keywords: [
@@ -41,6 +43,9 @@ export const metadata: Metadata = {
   authors: [{ name: "PhytoFlex Gold" }],
   creator: "PhytoFlex Gold",
   publisher: "PhytoFlex Gold",
+  verification: {
+    google: GSC_VERIFICATION,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -90,6 +95,24 @@ export default function RootLayout({
         <meta name="theme-color" content="#121414" />
         <meta name="msapplication-TileColor" content="#121414" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {GA4_ID && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${GA4_ID}');
+                `,
+              }}
+            />
+          </>
+        )}
       </head>
       <body className={`${hankenGrotesk.variable} font-sans antialiased bg-background text-on-background min-h-screen`}>
         <AuthProvider>{children}</AuthProvider>

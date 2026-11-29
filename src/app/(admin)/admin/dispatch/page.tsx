@@ -25,6 +25,7 @@ export default function DispatchPage() {
       // page never crashes calling orders.map on an object.
       setOrders(Array.isArray(data) ? data : [])
       setError(Array.isArray(data) ? "" : "Failed to load the dispatch queue")
+      window.dispatchEvent(new Event("orders:changed"))
     } catch {
       setOrders([])
       setError("Failed to load the dispatch queue")
@@ -35,25 +36,14 @@ export default function DispatchPage() {
 
   useEffect(() => {
     let cancelled = false
-    const run = async () => {
-      try {
-        const res = await authFetch("/api/orders?status=PAID")
-        const data = await res.json()
-        if (!cancelled) setOrders(Array.isArray(data) ? data : [])
-        if (!cancelled && !Array.isArray(data)) setError("Failed to load the dispatch queue")
-      } catch {
-        if (!cancelled) {
-          setOrders([])
-          setError("Failed to load the dispatch queue")
-        }
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-    void run()
+    void (async () => {
+      await fetchQueue()
+      if (cancelled) return
+    })()
     return () => {
       cancelled = true
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const handleRefresh = async () => {
