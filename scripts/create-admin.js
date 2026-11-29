@@ -37,7 +37,9 @@ async function ensureAdmin() {
   try {
     const existing = await auth.getUserByEmail(ADMIN_EMAIL);
     uid = existing.uid;
-    console.log(`Auth user already exists: ${ADMIN_EMAIL} (${uid})`);
+    // Ensure the password matches ADMIN_PASSWORD even for pre-existing users.
+    await auth.updateUser(uid, { password: ADMIN_PASSWORD });
+    console.log(`Auth user already exists: ${ADMIN_EMAIL} (${uid}) — password refreshed`);
   } catch (err) {
     if (err.code !== "auth/user-not-found") throw err;
     const created = await auth.createUser({

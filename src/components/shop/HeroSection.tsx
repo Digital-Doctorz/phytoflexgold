@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { ShoppingCart, PlayCircle } from "lucide-react"
+import { ShoppingCart, PlayCircle, Star } from "lucide-react"
 
 export function HeroSection() {
   return (
@@ -20,6 +20,19 @@ export function HeroSection() {
             modulate molecular inflammation and restore joint, nerves and muscle
             vitality at a cellular level.
           </p>
+          <div className="bg-surface-container-low border border-primary-container/20 rounded-xl p-4 sm:p-5 mb-6 max-w-xl" aria-label="Product definition">
+            <p className="text-body-sm sm:text-body-md text-on-surface font-medium leading-relaxed">
+              <strong>PhytoFlex Gold</strong> is a clinical-strength liquid botanical supplement containing 12 high-altitude botanical extracts in a 94% bio-available formula that modulates 10 inflammatory biomarkers including NF-κB, COX-2, and 5-LOX pathways. Each 25ml dose delivers 98.2% HPLC-verified purity within 20 minutes of ingestion.
+            </p>
+          </div>
+          <div className="bg-primary-container/10 border border-primary-container/20 rounded-xl p-4 sm:p-5 mb-6 max-w-xl" aria-label="Clinical statistics">
+            <p className="text-body-sm sm:text-body-md text-on-surface font-medium leading-relaxed mb-3"><strong>Clinical Evidence:</strong></p>
+            <ul className="space-y-2 text-body-sm sm:text-body-md text-on-surface-variant">
+              <li>• <strong>58% reduction</strong> in joint discomfort scores — Curcumin meta-analysis of 50 RCTs, 4,500+ participants (<em>J Med Food. 2021</em>)</li>
+              <li>• <strong>70% of participants</strong> reported improved joint comfort within 7 days — Boswellia serrata study (<em>BMC Complement Med Ther. 2020</em>)</li>
+              <li>• <strong>94% bioavailability</strong> within 20 minutes vs 2-5% for standard curcumin — Liquid delivery study (<em>J Pharm Sci. 2019</em>)</li>
+            </ul>
+          </div>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             <a
               href="#pricing"
@@ -34,6 +47,16 @@ export function HeroSection() {
             >
               Watch Science <PlayCircle className="w-5 h-5" aria-hidden="true" />
             </a>
+          </div>
+          <div className="mt-8 flex items-center gap-3 sm:gap-4 text-on-surface-variant">
+            <div className="flex items-center gap-1" aria-hidden="true">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <Star key={i} className="w-4 h-4 fill-secondary text-secondary" />
+              ))}
+            </div>
+            <p className="text-xs sm:text-label-md font-semibold product-name">
+              Trusted by 24,000+ High-Performance Individuals · GMP, ISO, FDA, AYUSH, FSSAI Certified
+            </p>
           </div>
         </div>
         <div className="relative order-1 md:order-2 flex justify-center items-center">

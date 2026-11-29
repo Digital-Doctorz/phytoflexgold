@@ -18,13 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!author) return {}
 
   return {
-    title: `${author.name} — PhytoFlex Gold Expert Author`,
+    title: `${author.name} - PhytoFlex Gold Expert Author`,
     description: `${author.credentials}. ${author.bio}`,
     alternates: {
       canonical: `${SITE_URL}/authors/${author.slug}`,
     },
     openGraph: {
-      title: `${author.name} — PhytoFlex Gold Expert Author`,
+      title: `${author.name} - PhytoFlex Gold Expert Author`,
       description: author.bio,
       url: `${SITE_URL}/authors/${author.slug}`,
       type: "profile",
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${author.name} — PhytoFlex Gold Expert Author`,
+      title: `${author.name} - PhytoFlex Gold Expert Author`,
       description: author.bio,
       images: [`${SITE_URL}${author.avatar}`],
     },

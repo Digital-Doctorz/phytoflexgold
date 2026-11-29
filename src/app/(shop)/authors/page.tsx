@@ -4,13 +4,13 @@ import { getAllAuthors } from "@/lib/authors"
 import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo"
 
 export const metadata: Metadata = {
-  title: "Expert Authors — PhytoFlex Gold Blog",
+  title: "Expert Authors - PhytoFlex Gold Blog Researchers & Scientists",
   description: "Meet the clinical researchers, formulation scientists, and medical experts behind PhytoFlex Gold's evidence-based joint health content.",
   alternates: {
     canonical: `${SITE_URL}/authors`,
   },
   openGraph: {
-    title: "Expert Authors — PhytoFlex Gold Blog",
+    title: "Expert Authors - PhytoFlex Gold Blog Researchers & Scientists",
     description: "Meet the clinical researchers, formulation scientists, and medical experts behind PhytoFlex Gold's evidence-based joint health content.",
     url: `${SITE_URL}/authors`,
     type: "website",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Expert Authors — PhytoFlex Gold Blog",
+    title: "Expert Authors - PhytoFlex Gold Blog Researchers & Scientists",
     description: "Meet the clinical researchers, formulation scientists, and medical experts behind PhytoFlex Gold's evidence-based joint health content.",
     images: [`${SITE_URL}/opengraph-image`],
   },

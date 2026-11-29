@@ -22,16 +22,16 @@ import type { Metadata } from "next"
 import type { Product } from "@/types"
 
 export const metadata: Metadata = {
-  title: "PhytoFlex Gold | Clinical-Grade Joint & Mobility Supplement - Order Online",
+  title: "PhytoFlex Gold Joint Supplement - 12 Botanicals, 94% Bioavailable Liquid",
   description:
-    "Buy PhytoFlex Gold - the bio-active gold standard for human mobility. 12 clinical botanicals, 94% bio-available liquid formula, 98.2% HPLC purity. Modulates molecular inflammation. GMP certified. Starting at Rs. 810.",
+    "PhytoFlex Gold: 12 clinical-grade botanicals in a 94% bioavailable liquid formula. 98.2% HPLC purity, GMP certified. Modulates NF-κB, COX-2 & 5-LOX inflammation pathways. From ₹810.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "PhytoFlex Gold | Clinical-Grade Joint & Mobility Supplement",
+    title: "PhytoFlex Gold Joint Supplement - 12 Botanicals, 94% Bioavailable Liquid",
     description:
-      "Buy the bio-active gold standard for human mobility. 12 clinical botanicals, 94% bio-available liquid formula. Starting at Rs. 810.",
+      "12 clinical botanicals, 94% bioavailable liquid, 98.2% HPLC purity, GMP certified. From ₹810.",
     url: SITE_URL,
     images: [
       {
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PhytoFlex Gold | Clinical-Grade Joint & Mobility Supplement",
+    title: "PhytoFlex Gold Joint Supplement - 12 Botanicals, 94% Bioavailable Liquid",
     description:
-      "Buy the bio-active gold standard for human mobility. 12 clinical botanicals, 94% bio-available liquid formula.",
+      "12 clinical botanicals, 94% bioavailable liquid formula, 98.2% HPLC purity. From ₹810.",
     images: [`${SITE_URL}/twitter-image`],
   },
 }

@@ -23,9 +23,3 @@ export async function authFetch(
 
   return fetch(url, { ...options, headers })
 }
-
-export async function getCurrentUser() {
-  return auth.currentUser
-}
-
-export { auth }
